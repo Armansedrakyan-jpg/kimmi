@@ -1,0 +1,16 @@
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Локальные временные файлы
+*.log
+tmp/
+
+# Черновики CapCut (содержат локальные пути машины)
+nature-video/
+root_meta_info.json

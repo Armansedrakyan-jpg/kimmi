@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111011">
+    <meta name="description" content="KIMMI — ресторан и кафетерия. Посмотрите меню и выберите время для визита.">
+    <title>KIMMI — ресторан и кафетерия</title>
+    <link rel="icon" href="assets/kimmi/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="header frame">
+        <a class="wordmark" href="#top" aria-label="KIMMI — главная">KIMMI</a>
+        <nav aria-label="Основная навигация">
+            <a href="#menu">Меню</a>
+            <a class="nav-book" href="#booking">Бронь стола <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section class="hero frame" aria-labelledby="hero-title">
+            <p class="eyebrow hero-kicker"><i aria-hidden="true"></i> Ресторан / Кафетерия</p>
+            <div class="stage" id="stage">
+                <h1 id="hero-title">KIMMI</h1>
+                <div class="scene" id="scene" aria-hidden="true">
+                    <img class="scene-poster" src="assets/kimmi/amber.webp" width="720" height="720" fetchpriority="high" alt="">
+                    <canvas id="tumbler"></canvas>
+                </div>
+                <div class="stage-index eyebrow" aria-hidden="true"><span>01</span> / Янтарь</div>
+                <button class="motion eyebrow" type="button" hidden aria-pressed="false"><span aria-hidden="true">Ⅱ</span> <span class="motion-label">Пауза</span></button>
+            </div>
+            <div class="hero-end">
+                <p class="hero-caption">Кофе днём.<br> Ужин при тёплом свете.</p>
+                <a class="link-line" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
+                <a class="button" href="#booking">Забронировать стол <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section" aria-labelledby="menu-title">
+            <div class="frame menu-layout">
+                <header class="menu-intro reveal">
+                    <p class="eyebrow"><span>01 /</span> Кухня и бар</p>
+                    <h2 id="menu-title">Меню</h2>
+                    <p class="muted">От первого кофе до последнего десерта.</p>
+                    <p class="eyebrow sample">Пример меню · цены условные</p>
+                </header>
+                <div class="menu-list">
+                    <section class="menu-group reveal" aria-labelledby="small-plates">
+                        <h3 class="eyebrow" id="small-plates">01 / Закуски</h3>
+                        <dl>
+                            <div><dt>Буррата с печёным перцем</dt><dd class="price">790 ₽</dd><dd class="dish-note">Томаты, базилик, масло с копчёной паприкой</dd></div>
+                            <div><dt>Тартар из говядины</dt><dd class="price">890 ₽</dd><dd class="dish-note">Каперсы, дижонская горчица, тосты из бриоши</dd></div>
+                        </dl>
+                    </section>
+                    <section class="menu-group reveal" aria-labelledby="mains">
+                        <h3 class="eyebrow" id="mains">02 / Горячее</h3>
+                        <dl>
+                            <div><dt>Паппарделле с грибами</dt><dd class="price">860 ₽</dd><dd class="dish-note">Сливочный соус, пармезан, тимьян</dd></div>
+                            <div><dt>Лосось с картофельным кремом</dt><dd class="price">1 290 ₽</dd><dd class="dish-note">Молодой шпинат, лимонное масло</dd></div>
+                        </dl>
+                    </section>
+                    <section class="menu-group reveal" aria-labelledby="coffee">
+                        <h3 class="eyebrow" id="coffee">03 / Кофе и десерты</h3>
+                        <dl>
+                            <div><dt>Флэт уайт</dt><dd class="price">290 ₽</dd><dd class="dish-note">Двойной эспрессо и молоко</dd></div>
+                            <div><dt>Баскский чизкейк</dt><dd class="price">490 ₽</dd><dd class="dish-note">Ягодный соус и щепотка морской соли</dd></div>
+                        </dl>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="booking" aria-labelledby="booking-title">
+            <div class="frame booking-layout">
+                <header class="booking-intro reveal">
+                    <p class="eyebrow">02 / Бронирование</p>
+                    <h2 id="booking-title">Стол<br>в KIMMI.</h2>
+                    <p>Выберите дату, время и количество гостей.</p>
+                </header>
+                <div class="booking-body reveal">
+                    <p id="booking-note">Онлайн-бронирование пока не подключено. Данные не отправляются в ресторан.</p>
+                    <form id="booking-form" aria-describedby="booking-note" method="dialog">
+                        <div class="form-grid">
+                            <label>Дата <input type="date" name="date" required></label>
+                            <label>Время <input type="time" name="time" required></label>
+                            <label>Гости <select name="guests" required><option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option></select></label>
+                            <label>Имя <input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+                            <label class="wide">Телефон <input type="tel" name="phone" autocomplete="tel" maxlength="24" required></label>
+                        </div>
+                        <button class="button" type="submit" disabled>Проверить заявку <span aria-hidden="true">↗</span></button>
+                        <p class="form-result" role="status" aria-atomic="true"></p>
+                        <noscript><p>Для проверки заявки включите JavaScript.</p></noscript>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer frame">
+        <a class="wordmark" href="#top" aria-label="KIMMI — наверх">KIMMI</a>
+        <p class="eyebrow">Ресторан / Кафетерия</p>
+        <a class="link-line" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </footer>
+</body>
+</html>
