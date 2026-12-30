@@ -19,7 +19,6 @@
 
     setupTabs();
     setupBooking();
-    loadScene();
 
     if (!animate) return;
 
@@ -77,7 +76,6 @@
         const chars = s ? s.chars : [title];
         return gsap.timeline({ paused: true })
             .from(chars, { yPercent: 120, rotate: 6, duration: 1.6, stagger: .07 })
-            .from('#scene', { scale: .7, autoAlpha: 0, y: 60, duration: 2.2 }, .15)
             .from('.hero-glow', { autoAlpha: 0, scale: 1.3, duration: 2.4, ease: 'power2.out' }, 0)
             .from('.hero-kicker, .header', { y: -20, autoAlpha: 0, duration: 1.2, stagger: .1 }, .4)
             .from('[data-hero-fade]', { y: 30, autoAlpha: 0, duration: 1.2, stagger: .1 }, .6)
@@ -87,16 +85,11 @@
     function buildScroll() {
         const mm = gsap.matchMedia();
 
-        /* Hero уходит в глубину: логотип разъезжается, стакан уменьшается и вращается. */
+        /* Hero уходит в глубину: логотип разъезжается по буквам. */
         gsap.timeline({ scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: 1 } })
             .to('[data-hero-title] .char', { yPercent: (i) => (i % 2 ? -40 : -70), xPercent: (i, el, all) => (i - (all.length - 1) / 2) * 22, autoAlpha: .15, ease: 'none' }, 0)
-            .to('#scene', { scale: .72, yPercent: 18, ease: 'none' }, 0)
             .to('.hero-end', { yPercent: 60, autoAlpha: 0, ease: 'none' }, 0)
             .to('.hero-glow', { scale: 1.4, autoAlpha: .4, ease: 'none' }, 0);
-        ScrollTrigger.create({
-            trigger: '[data-hero]', start: 'top top', end: 'bottom top',
-            onUpdate: (self) => window.dispatchEvent(new CustomEvent('kimmi:scroll', { detail: self.progress })),
-        });
 
         /* Бегущая строка: ускоряется и меняет направление от скорости скролла. */
         const track = document.querySelector('[data-ticker]');
@@ -312,15 +305,4 @@
         form.querySelector('button[type="submit"]').disabled = false;
     }
 
-    /* ── 3D-сцена: только по HTTP и при поддержке WebGL2 ── */
-    function loadScene() {
-        if (!['http:', 'https:'].includes(location.protocol) || !('WebGL2RenderingContext' in window)) return;
-        const scene = document.querySelector('#scene');
-        const motion = document.querySelector('.motion');
-        const start = () => import('./scene.mjs')
-            .then(({ startScene }) => startScene(scene, motion, reduced))
-            .catch(() => { scene.classList.remove('is-live'); motion.hidden = true; });
-        if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 700 });
-        else setTimeout(start, 0);
-    }
 })();
