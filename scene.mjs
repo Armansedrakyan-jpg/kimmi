@@ -121,7 +121,7 @@ export function startScene(container, motionButton, motionPreference) {
     renderer.setClearColor(0, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.13;
-    renderer.transmissionResolutionScale = .68;
+    renderer.transmissionResolutionScale = 1;
     const { world, group, vessel } = buildScene(renderer);
     const camera = new THREE.OrthographicCamera();
     camera.position.set(3.9, 3.05, 7);
@@ -138,11 +138,12 @@ export function startScene(container, motionButton, motionPreference) {
     let drag = null;
     let manual = 0;
     let manualTarget = 0;
+    let scrollSpin = 0;
     const label = motionButton.querySelector('.motion-label');
     const icon = motionButton.firstElementChild;
 
     function draw() {
-        vessel.rotation.y = spin + manual;
+        vessel.rotation.y = spin + manual + scrollSpin;
         renderer.render(world, camera);
     }
 
@@ -157,7 +158,7 @@ export function startScene(container, motionButton, motionPreference) {
         camera.top = half;
         camera.bottom = -half;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, width < 500 ? 1.35 : 1.65));
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
         if (visible && !document.hidden) draw();
     }
@@ -215,6 +216,11 @@ export function startScene(container, motionButton, motionPreference) {
     });
     container.addEventListener('lostpointercapture', () => { drag = null; });
     motionButton.addEventListener('click', () => { paused = !paused; sync(); });
+    // Прокрутка главного экрана докручивает стакан (событие шлёт script.js).
+    addEventListener('kimmi:scroll', (event) => {
+        scrollSpin = event.detail * Math.PI * 1.25;
+        if (!animation && visible && !lost) draw();
+    });
     motionPreference.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     canvas.addEventListener('webglcontextlost', (event) => {

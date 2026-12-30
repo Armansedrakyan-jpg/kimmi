@@ -3,123 +3,152 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111011">
+    <meta name="theme-color" content="#0d0c0c">
     <title>KIMMI — ресторан и кафетерий</title>
-    <meta name="description" content="KIMMI — ресторан и кафетерий. Кофе и завтраки днём, ужин при тёплом свете вечером. Меню, бронь стола и контакты.">
+    <meta name="description" content="KIMMI — ресторан и кафетерий. Кофе и завтраки днём, ужин при тёплом свете вечером.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:title" content="KIMMI — ресторан и кафетерий">
-    <meta property="og:description" content="Кофе днём. Ужин при тёплом свете. Забронируйте стол онлайн.">
-    <!-- После публикации замените адрес на реальный домен: превью в Telegram/WhatsApp требует абсолютной ссылки. -->
+    <meta property="og:description" content="Кофе днём. Ужин при тёплом свете.">
+    <!-- После публикации замените адрес на реальный домен: превью в мессенджерах требует абсолютной ссылки. -->
     <meta property="og:image" content="https://kimmi.netlify.app/assets/kimmi/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/kimmi/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
     <link rel="stylesheet" href="style.css">
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+    </script>
+    <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/gsap/SplitText.min.js" defer></script>
+    <script src="assets/vendor/lenis/lenis.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body id="top">
     <a class="skip" href="#main">К содержанию</a>
+
+    <div class="preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <span class="preloader-word">KIMMI</span>
+            <span class="preloader-bar"><i></i></span>
+            <span class="preloader-count eyebrow">000</span>
+        </div>
+    </div>
+
     <header class="header" data-header>
         <div class="frame header-inner">
             <a class="wordmark" href="#top" aria-label="KIMMI — главная">KIMMI</a>
             <nav aria-label="Основная навигация">
                 <a class="nav-link" href="#about">О нас</a>
+                <a class="nav-link" href="#signature">Кухня</a>
                 <a class="nav-link" href="#menu">Меню</a>
                 <a class="nav-link" href="#contacts">Контакты</a>
-                <a class="nav-book" href="#booking">Бронь стола <span aria-hidden="true">↗</span></a>
+                <a class="nav-book" href="#booking" data-magnetic>Бронь стола <span aria-hidden="true">↗</span></a>
             </nav>
         </div>
     </header>
 
     <main id="main" tabindex="-1">
-        <section class="hero frame" aria-labelledby="hero-title">
-            <p class="eyebrow hero-kicker"><i aria-hidden="true"></i> Ресторан / Кафетерий</p>
-            <div class="stage" id="stage">
-                <h1 id="hero-title">KIMMI</h1>
-                <div class="scene" id="scene" aria-hidden="true">
-                    <img class="scene-poster" src="assets/kimmi/amber.webp" width="720" height="720" fetchpriority="high" alt="">
-                    <canvas id="tumbler"></canvas>
+        <!-- 01. Hero: стакан + огромный логотип. На скролле сцена «уходит» вглубь. -->
+        <section class="hero" aria-labelledby="hero-title" data-hero>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="frame hero-frame">
+                <p class="eyebrow hero-kicker"><i aria-hidden="true"></i> Ресторан / Кафетерий</p>
+                <div class="stage" id="stage">
+                    <h1 id="hero-title" data-hero-title>KIMMI</h1>
+                    <div class="scene" id="scene" aria-hidden="true">
+                        <img class="scene-poster" src="assets/kimmi/amber.webp" width="720" height="720" fetchpriority="high" alt="">
+                        <canvas id="tumbler"></canvas>
+                    </div>
+                    <div class="stage-index eyebrow" aria-hidden="true"><span>01</span> / Янтарь</div>
+                    <button class="motion eyebrow" type="button" hidden aria-pressed="false"><span aria-hidden="true">Ⅱ</span> <span class="motion-label">Пауза</span></button>
                 </div>
-                <div class="stage-index eyebrow" aria-hidden="true"><span>01</span> / Янтарь</div>
-                <button class="motion eyebrow" type="button" hidden aria-pressed="false"><span aria-hidden="true">Ⅱ</span> <span class="motion-label">Пауза</span></button>
-            </div>
-            <div class="hero-end">
-                <p class="hero-caption">Кофе днём.<br> <em>Ужин при тёплом свете.</em></p>
-                <a class="link-line" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
-                <a class="button" href="#booking">Забронировать стол <span aria-hidden="true">↗</span></a>
+                <div class="hero-end">
+                    <p class="hero-caption" data-hero-fade>Кофе днём.<br> <em>Ужин при тёплом свете.</em></p>
+                    <span class="scroll-hint eyebrow" data-hero-fade aria-hidden="true">Листайте <i></i></span>
+                    <a class="button" href="#booking" data-hero-fade data-magnetic>Забронировать стол <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
         </section>
 
         <div class="ticker" aria-hidden="true">
-            <div class="ticker-track">
+            <div class="ticker-track" data-ticker>
                 <span>Кофе с 08:00</span><i>✦</i><span>Завтраки весь день</span><i>✦</i><span>Кухня до 23:00</span><i>✦</i><span>Авторские десерты</span><i>✦</i><span>Натуральное вино</span><i>✦</i>
                 <span>Кофе с 08:00</span><i>✦</i><span>Завтраки весь день</span><i>✦</i><span>Кухня до 23:00</span><i>✦</i><span>Авторские десерты</span><i>✦</i><span>Натуральное вино</span><i>✦</i>
             </div>
         </div>
 
+        <!-- 02. Манифест: слова «проявляются» по мере прокрутки. -->
         <section id="about" class="about" aria-labelledby="about-title">
-            <div class="frame about-layout">
-                <header class="about-intro reveal">
-                    <p class="eyebrow"><span>01 /</span> О месте</p>
-                    <h2 id="about-title">Место, где день<br><em>переходит в вечер</em></h2>
-                </header>
-                <div class="about-body reveal">
-                    <p class="lead">Утром здесь пахнет свежей обжаркой и выпечкой, днём проходят встречи за ноутбуком, а вечером зажигается янтарный свет и начинается ужин.</p>
-                    <p class="muted">Мы готовим простую еду из хороших продуктов: сезонные закуски, домашняя паста, рыба на открытом огне и десерты из собственной кондитерской.</p>
-                    <dl class="stats">
-                        <div><dt>Мест в зале</dt><dd>48</dd></div>
-                        <div><dt>Открыты</dt><dd>08—23</dd></div>
-                        <div><dt>Блюд в меню</dt><dd>30+</dd></div>
-                    </dl>
+            <div class="frame">
+                <p class="eyebrow" data-fade><span>01 /</span> О месте</p>
+                <h2 id="about-title" class="visually-hidden">О месте</h2>
+                <p class="manifest" data-words>Утром здесь пахнет свежей обжаркой и выпечкой. Днём — встречи и тихие столы у окна. А вечером зажигается <em>янтарный свет</em> и начинается ужин.</p>
+                <dl class="stats">
+                    <div data-fade><dt>Мест в зале</dt><dd><span data-count="48">48</span></dd></div>
+                    <div data-fade><dt>Часов в день</dt><dd><span data-count="15">15</span></dd></div>
+                    <div data-fade><dt>Блюд в меню</dt><dd><span data-count="30">30</span>+</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- 03. Кино-сцена: кадр раскрывается на весь экран, день сменяется вечером. -->
+        <section class="cinema" aria-label="Днём и вечером" data-cinema>
+            <div class="cinema-sticky">
+                <div class="cinema-frame" data-cinema-frame>
+                    <figure class="cinema-shot cinema-day">
+                        <img src="assets/kimmi/photos/day-wide.webp" width="2064" height="1152" loading="lazy" decoding="async" alt="Барная стойка с кофе и круассанами утром" data-cinema-img>
+                    </figure>
+                    <figure class="cinema-shot cinema-night" data-cinema-night>
+                        <img src="assets/kimmi/photos/night-wide.webp" width="2064" height="1152" loading="lazy" decoding="async" alt="Зал ресторана вечером при тёплом свете" data-cinema-night-img>
+                    </figure>
+                    <div class="cinema-shade" aria-hidden="true"></div>
+                    <div class="cinema-copy">
+                        <p class="cinema-clock eyebrow"><span data-clock>08:00</span></p>
+                        <div class="cinema-titles">
+                            <h2 class="cinema-title" data-cinema-day-title>Днём — <em>кафетерий</em></h2>
+                            <h2 class="cinema-title" data-cinema-night-title>Вечером — <em>ресторан</em></h2>
+                        </div>
+                        <p class="cinema-sub" data-cinema-sub>Один зал — два настроения: утренний кофе у окна и ужин при тёплом свете.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="day-night" aria-label="Днём и вечером">
-            <figure class="dn-card reveal">
-                <img src="assets/kimmi/photos/coffee.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Флэт уайт в янтарном стакане на барной стойке">
-                <figcaption>
-                    <span class="eyebrow">08:00 — 17:00</span>
-                    <strong>Днём — кафетерий</strong>
-                    <span>Кофе, завтраки, выпечка и тихие столы у окна.</span>
-                </figcaption>
-            </figure>
-            <figure class="dn-card reveal">
-                <img src="assets/kimmi/photos/interior.webp" width="1200" height="896" loading="lazy" decoding="async" alt="Зал ресторана вечером при тёплом свете">
-                <figcaption>
-                    <span class="eyebrow">17:00 — 23:00</span>
-                    <strong>Вечером — ресторан</strong>
-                    <span>Ужин, вино и тёплый свет над каждым столом.</span>
-                </figcaption>
-            </figure>
+        <!-- 04. Фирменные блюда: горизонтальная лента на десктопе. -->
+        <section id="signature" class="signature" aria-labelledby="signature-title" data-hscroll>
+            <div class="signature-track" data-hscroll-track>
+                <header class="signature-intro">
+                    <p class="eyebrow"><span>02 /</span> Кухня</p>
+                    <h2 id="signature-title" data-split>Три блюда,<br><em>ради которых</em><br>возвращаются</h2>
+                    <p class="muted">Сезонные продукты, открытый огонь и собственная кондитерская.</p>
+                </header>
+                <article class="dish">
+                    <div class="dish-media"><img src="assets/kimmi/photos/burrata.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Буррата с печёным перцем" data-parallax></div>
+                    <div class="dish-meta"><span class="eyebrow">01 · Закуска</span><h3>Буррата с печёным перцем</h3><p class="price">790 ₽</p></div>
+                </article>
+                <article class="dish">
+                    <div class="dish-media"><img src="assets/kimmi/photos/pasta.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Паппарделле с лесными грибами" data-parallax></div>
+                    <div class="dish-meta"><span class="eyebrow">02 · Горячее</span><h3>Паппарделле с грибами</h3><p class="price">860 ₽</p></div>
+                </article>
+                <article class="dish">
+                    <div class="dish-media"><img src="assets/kimmi/photos/cheesecake.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Баскский чизкейк с ягодным соусом" data-parallax></div>
+                    <div class="dish-meta"><span class="eyebrow">03 · Десерт</span><h3>Баскский чизкейк</h3><p class="price">490 ₽</p></div>
+                </article>
+            </div>
         </section>
 
         <section id="menu" class="menu-section" aria-labelledby="menu-title">
-            <div class="frame">
-                <header class="menu-head reveal">
-                    <p class="eyebrow"><span>02 /</span> Кухня и бар</p>
-                    <h2 id="menu-title">Меню</h2>
-                    <p class="muted">От первого кофе до последнего десерта.</p>
+            <div class="frame menu-layout">
+                <header class="menu-head">
+                    <p class="eyebrow" data-fade><span>03 /</span> Кухня и бар</p>
+                    <h2 id="menu-title" data-split>Меню</h2>
+                    <p class="muted" data-fade>От первого кофе до последнего десерта.</p>
                 </header>
-
-                <ul class="signature" aria-label="Фирменные блюда">
-                    <li class="dish-card reveal">
-                        <img src="assets/kimmi/photos/burrata.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Буррата с печёным перцем">
-                        <div><span class="eyebrow">Закуска</span><h3>Буррата с печёным перцем</h3><p class="price">790 ₽</p></div>
-                    </li>
-                    <li class="dish-card reveal">
-                        <img src="assets/kimmi/photos/pasta.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Паппарделле с лесными грибами">
-                        <div><span class="eyebrow">Горячее</span><h3>Паппарделле с грибами</h3><p class="price">860 ₽</p></div>
-                    </li>
-                    <li class="dish-card reveal">
-                        <img src="assets/kimmi/photos/cheesecake.webp" width="896" height="1200" loading="lazy" decoding="async" alt="Баскский чизкейк с ягодным соусом">
-                        <div><span class="eyebrow">Десерт</span><h3>Баскский чизкейк</h3><p class="price">490 ₽</p></div>
-                    </li>
-                </ul>
-
-                <div class="menu-tabs reveal" data-tabs>
+                <div class="menu-tabs" data-fade>
                     <div class="tab-list" role="tablist" aria-label="Разделы меню">
                         <button role="tab" id="tab-starters" aria-controls="panel-starters" aria-selected="true">Закуски</button>
                         <button role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1">Горячее</button>
@@ -149,24 +178,24 @@
 
         <section class="reviews" aria-labelledby="reviews-title">
             <div class="frame">
-                <p class="eyebrow reveal"><span>03 /</span> Гости о нас</p>
+                <p class="eyebrow" data-fade><span>04 /</span> Гости о нас</p>
                 <h2 id="reviews-title" class="visually-hidden">Отзывы</h2>
                 <ul class="review-list">
-                    <li class="reveal"><blockquote>«Лучший флэт уайт в районе, а вечером — совсем другое место. Приходим и на завтрак, и на ужин.»</blockquote><p class="eyebrow">Анна · ★★★★★</p></li>
-                    <li class="reveal"><blockquote>«Паста с грибами — повод вернуться. Очень тёплый свет и спокойная музыка.»</blockquote><p class="eyebrow">Михаил · ★★★★★</p></li>
-                    <li class="reveal"><blockquote>«Забронировали стол на день рождения за пару минут. Всё было идеально.»</blockquote><p class="eyebrow">Екатерина · ★★★★★</p></li>
+                    <li data-fade><blockquote>«Лучший флэт уайт в районе, а вечером — совсем другое место.»</blockquote><p class="eyebrow">Анна · ★★★★★</p></li>
+                    <li data-fade><blockquote>«Паста с грибами — повод вернуться. Тёплый свет и спокойная музыка.»</blockquote><p class="eyebrow">Михаил · ★★★★★</p></li>
+                    <li data-fade><blockquote>«Забронировали стол на день рождения за пару минут. Всё было идеально.»</blockquote><p class="eyebrow">Екатерина · ★★★★★</p></li>
                 </ul>
             </div>
         </section>
 
-        <section id="booking" class="booking" aria-labelledby="booking-title">
+        <section id="booking" class="booking" aria-labelledby="booking-title" data-booking>
             <div class="frame booking-layout">
-                <header class="booking-intro reveal">
-                    <p class="eyebrow">04 / Бронирование</p>
-                    <h2 id="booking-title">Стол<br><em>в KIMMI</em></h2>
+                <header class="booking-intro">
+                    <p class="eyebrow">05 / Бронирование</p>
+                    <h2 id="booking-title" data-split>Стол<br><em>в KIMMI</em></h2>
                     <p id="booking-note">Выберите дату, время и количество гостей. Администратор перезвонит, чтобы подтвердить бронь.</p>
                 </header>
-                <div class="booking-body reveal">
+                <div class="booking-body" data-fade>
                     <form id="booking-form" aria-describedby="booking-note" novalidate>
                         <div class="form-grid">
                             <label>Дата <input type="date" name="date" required></label>
@@ -176,8 +205,7 @@
                             <label class="wide">Телефон <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+7 900 000-00-00" required></label>
                             <label class="wide">Пожелания <input type="text" name="comment" maxlength="140" placeholder="Например: стол у окна, день рождения"></label>
                         </div>
-                        <button class="button" type="submit" disabled>Забронировать <span aria-hidden="true">↗</span></button>
-                        <noscript><p>Для бронирования включите JavaScript или позвоните нам.</p></noscript>
+                        <button class="button" type="submit" disabled data-magnetic>Забронировать <span aria-hidden="true">↗</span></button>
                     </form>
                     <div class="booking-done" role="status" aria-live="polite" hidden>
                         <p class="eyebrow">Заявка принята</p>
@@ -191,23 +219,23 @@
 
         <section id="contacts" class="contacts" aria-labelledby="contacts-title">
             <div class="frame contacts-layout">
-                <header class="reveal">
-                    <p class="eyebrow"><span>05 /</span> Контакты</p>
-                    <h2 id="contacts-title">Ждём<br><em>в гости</em></h2>
+                <header>
+                    <p class="eyebrow" data-fade><span>06 /</span> Контакты</p>
+                    <h2 id="contacts-title" data-split>Ждём<br><em>в гости</em></h2>
                 </header>
-                <dl class="contact-list reveal">
-                    <div><dt class="eyebrow">Адрес</dt><dd>ул. Садовая, 15<br><a class="link-line" href="https://yandex.ru/maps/?text=%D1%83%D0%BB.%20%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F%2C%2015" target="_blank" rel="noopener">Построить маршрут <span aria-hidden="true">↗</span></a></dd></div>
-                    <div><dt class="eyebrow">Часы работы</dt><dd>Пн—Чт 08:00—23:00<br>Пт—Вс 09:00—00:00</dd></div>
-                    <div><dt class="eyebrow">Телефон</dt><dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd></div>
-                    <div><dt class="eyebrow">Соцсети</dt><dd><a href="#" aria-label="Instagram KIMMI">Instagram</a> · <a href="#" aria-label="Telegram KIMMI">Telegram</a></dd></div>
+                <dl class="contact-list">
+                    <div data-fade><dt class="eyebrow">Адрес</dt><dd>ул. Садовая, 15<br><a class="link-line" href="https://yandex.ru/maps/?text=%D1%83%D0%BB.%20%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F%2C%2015" target="_blank" rel="noopener">Построить маршрут <span aria-hidden="true">↗</span></a></dd></div>
+                    <div data-fade><dt class="eyebrow">Часы работы</dt><dd>Пн—Чт 08:00—23:00<br>Пт—Вс 09:00—00:00</dd></div>
+                    <div data-fade><dt class="eyebrow">Телефон</dt><dd><a href="tel:+79000000000">+7 900 000-00-00</a></dd></div>
+                    <div data-fade><dt class="eyebrow">Соцсети</dt><dd><a href="#">Instagram</a> · <a href="#">Telegram</a></dd></div>
                 </dl>
             </div>
         </section>
     </main>
 
     <footer class="footer">
+        <p class="footer-giant" aria-hidden="true" data-footer-word>KIMMI</p>
         <div class="frame footer-inner">
-            <a class="wordmark" href="#top" aria-label="KIMMI — наверх">KIMMI</a>
             <p class="eyebrow">© 2026 · Ресторан / Кафетерий</p>
             <a class="link-line" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         </div>
